@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>爭奪掌控</title>
+</head>
+<body style="margin:0; padding:20px; min-height:100vh; background:linear-gradient(135deg,#5a4fcf,#8b5fc7); font-family:sans-serif;">
+
+<div id="app" style="max-width:500px; margin:0 auto;"></div>
+
+<script>
+var data = {
+  questions: [
+    { icon:"💧", title:"你的水源", text:"當你感到不安時，你最先想到要抓住什麼？",
+      options:["💰 存款數字","👨‍👩‍👧 家人朋友","🏆 工作成就","💪 健康狀況","🙏 禱告交託"],
+      messages:["你很看重經濟的穩定。神說：「你們要先求祂的國和祂的義，這些東西都要加給你們了。」","關係對你很重要。但願你也能經歷：神是那位永不離棄你的。","你渴望被肯定。記得：你的價值不在於你做了什麼，而在於你是神所愛的兒女。","健康是你的關注。神是那位說「我是耶和華，是醫治你的」的神。","你選擇先來到神面前，這是美好的心志！"]
+    },
+    { icon:"🏰", title:"你的城牆", text:"你用什麼來保護自己、讓自己有安全感？",
+      options:["⏰ 忙碌工作","🚧 保持距離","📋 掌控一切","😊 討好他人","🕊️ 安靜等候"],
+      messages:["忙碌有時是一種逃避。神邀請你：「你們要休息，要知道我是神。」","保護自己是自然的，但神要成為你的盾牌和保障。","想掌控一切很累。神說：「將你的重擔卸給耶和華，祂必撫養你。」","渴望被接納是人之常情。神已經完全接納你了。","安靜等候是需要操練的信心，願神加添你力量！"]
+    },
+    { icon:"🌾", title:"你的巴力", text:"什麼事情最容易讓你「心持兩意」、信心動搖？",
+      options:["📉 經濟壓力","🏥 健康問題","💔 人際衝突","❓ 未來不確定","🌙 孤單寂寞"],
+      messages:["經濟壓力很真實。神應許：「我的神必照祂榮耀的豐富，供給你們一切所需。」","身體的限制讓我們謙卑。保羅說：「我什麼時候軟弱，什麼時候就剛強了。」","人際的傷痛很深。神是那位「醫好傷心的人，裹好他們的傷處」的神。","不確定感很難受。但神說：「我知道我向你們所懷的意念，是賜平安的意念。」","孤單是很深的痛。神應許：「我總不撇下你，也不丟棄你。」"]
+    },
+    { icon:"⚖️", title:"你的代價", text:"為了追求安穩，你最可能犧牲什麼？",
+      options:["🏠 陪伴家人的時間","😴 身體健康","😰 內心的平安","✝️ 對神的信靠","🎭 真實的自己"],
+      messages:["時間是最寶貴的禮物。願神幫助你重新排列優先次序。","身體是聖靈的殿。神要你好好照顧祂所賜的這個身體。","平安是神要給你的禮物，不要讓任何事物奪走它。","信仰的根基最重要。願神堅固你，不要為短暫的安穩妥協永恆的事。","神造你獨一無二。願你能活出神創造你的美好心意。"]
+    },
+    { icon:"❤️", title:"你的爭戰", text:"此刻，什麼最強烈地在與神爭奪你的心？",
+      options:["☁️ 對明天的擔憂","⏪ 過去的遺憾","👀 別人的眼光","🔥 自己的慾望","😔 說不出的疲憊"],
+      messages:["「不要為明天憂慮，因為明天自有明天的憂慮。」願神賜你今天的力量。","過去的已經過去了。神說：「看哪，我將一切都更新了！」","人的眼光會改變，但神對你的愛永不改變。","慾望是真實的掙扎。靠著聖靈治死身體的惡行，你必要活著。","「凡勞苦擔重擔的人，可以到我這裡來，我就使你們得安息。」"]
+    }
+  ],
+  step: 0,
+  pick: -1,
+  answers: []
+};
+
+function render() {
+  var app = document.getElementById("app");
+  var d = data;
+  var html = "";
+  
+  if (d.step === 0 && d.answers.length === 0) {
+    html = '<div style="background:#fff;border-radius:24px;padding:36px 28px;text-align:center;">';
+    html += '<div style="font-size:72px;">⚔️</div>';
+    html += '<h1 style="font-size:36px;font-weight:900;color:#222;margin:16px 0 12px;">爭奪掌控</h1>';
+    html += '<p style="font-size:22px;color:#555;font-weight:700;margin-bottom:24px;">生命反思暖身遊戲</p>';
+    html += '<div style="background:#f5f3ff;border-radius:16px;padding:24px;margin-bottom:28px;border-left:5px solid #7c3aed;text-align:left;font-size:18px;color:#444;line-height:1.9;">';
+    html += '在古代，以色列人面對一場爭奪「心、意、靈魂」的戰爭。<br><br>';
+    html += '今天，我們也面對同樣的爭戰。<br><br>';
+    html += '<strong style="color:#5a4fcf;">花3分鐘，誠實面對自己的內心。</strong></div>';
+    html += '<button onclick="startGame()" style="background:linear-gradient(135deg,#5a4fcf,#8b5fc7);color:#fff;border:none;border-radius:16px;padding:20px 56px;font-size:24px;font-weight:800;cursor:pointer;">開始探索 →</button>';
+    html += '</div>';
+  }
+  else if (d.step <= 5 && d.answers.length < 5) {
+    var q = d.questions[d.answers.length];
+    html = '<div style="display:flex;gap:8px;margin-bottom:24px;">';
+    for (var i = 0; i < 5; i++) {
+      html += '<div style="flex:1;height:10px;border-radius:5px;background:' + (i <= d.answers.length ? '#fff' : 'rgba(255,255,255,0.3)') + ';"></div>';
+    }
+    html += '</div>';
+    html += '<div style="background:#fff;border-radius:24px;padding:36px 28px;text-align:center;">';
+    html += '<div style="font-size:64px;">' + q.icon + '</div>';
+    html += '<h2 style="font-size:28px;font-weight:900;color:#222;margin:16px 0 8px;">' + q.title + '</h2>';
+    html += '<p style="font-size:16px;color:#999;font-weight:600;margin-bottom:20px;">第 ' + (d.answers.length + 1) + ' / 5 題</p>';
+    html += '<p style="font-size:22px;font-weight:700;color:#222;line-height:1.6;margin-bottom:28px;">' + q.text + '</p>';
+    
+    for (var j = 0; j < q.options.length; j++) {
+      var selected = (d.pick === j);
+      var bg = selected ? "#f5f3ff" : "#fff";
+      var border = selected ? "#7c3aed" : "#e5e7eb";
+      html += '<div onclick="pickOption(' + j + ')" style="display:flex;align-items:center;gap:16px;padding:20px;margin-bottom:12px;border-radius:16px;border:4px solid ' + border + ';background:' + bg + ';cursor:pointer;font-size:20px;font-weight:700;color:#222;">';
+      html += q.options[j];
+      html += '</div>';
+    }
+    
+    var btnBg = (d.pick >= 0) ? "linear-gradient(135deg,#5a4fcf,#8b5fc7)" : "#ccc";
+    var btnColor = (d.pick >= 0) ? "#fff" : "#888";
+    var btnText = (d.answers.length < 4) ? "下一題 →" : "看結果 ✨";
+    html += '<button onclick="nextStep()" style="width:100%;margin-top:16px;background:' + btnBg + ';color:' + btnColor + ';border:none;border-radius:16px;padding:20px;font-size:22px;font-weight:800;cursor:pointer;">' + btnText + '</button>';
+    html += '</div>';
+  }
+  else {
+    html = '<div style="background:#fff;border-radius:20px;padding:28px;margin-bottom:20px;text-align:center;">';
+    html += '<div style="font-size:56px;">🪞</div>';
+    html += '<h2 style="font-size:30px;font-weight:900;color:#222;margin:12px 0 8px;">你的生命圖像</h2>';
+    html += '<p style="font-size:18px;color:#666;">帶著這些反思進入今天的討論</p>';
+    html += '</div>';
+    
+    for (var k = 0; k < d.answers.length; k++) {
+      var qq = d.questions[k];
+      var ans = d.answers[k];
+      html += '<div style="background:#fff;border-radius:16px;padding:24px;margin-bottom:16px;text-align:left;">';
+      html += '<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span style="font-size:36px;">' + qq.icon + '</span><span style="font-size:22px;font-weight:800;color:#222;">' + qq.title + '</span></div>';
+      html += '<div style="background:#f0edff;border-radius:12px;padding:16px;margin-bottom:16px;font-size:20px;font-weight:700;color:#333;">' + qq.options[ans] + '</div>';
+      html += '<p style="font-size:17px;color:#555;line-height:1.8;border-left:4px solid #8b5fc7;padding-left:16px;">' + qq.messages[ans] + '</p>';
+      html += '</div>';
+    }
+    
+    html += '<div style="background:#fff;border-radius:16px;padding:28px;text-align:center;">';
+    html += '<div style="background:#fffbeb;border-radius:12px;padding:20px;margin-bottom:24px;font-size:18px;color:#555;line-height:1.8;">';
+    html += '✝️「以色列啊，你要聽！耶和華我們的神是獨一的主。」<br><span style="color:#888;">——申命記 6:4</span></div>';
+    html += '<button onclick="restartGame()" style="background:#e5e7eb;color:#555;border:none;border-radius:12px;padding:16px 36px;font-size:18px;font-weight:700;cursor:pointer;">🔄 重新開始</button>';
+    html += '</div>';
+  }
+  
+  app.innerHTML = html;
+}
+
+function startGame() {
+  data.step = 1;
+  data.pick = -1;
+  data.answers = [];
+  render();
+}
+
+function pickOption(idx) {
+  data.pick = idx;
+  render();
+}
+
+function nextStep() {
+  if (data.pick < 0) return;
+  data.answers.push(data.pick);
+  data.pick = -1;
+  render();
+}
+
+function restartGame() {
+  data.step = 0;
+  data.pick = -1;
+  data.answers = [];
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
